@@ -272,6 +272,7 @@ function shiftForScroll(parent: Node, child: HTMLElement) {
   matrix.a = a; matrix.b = b; matrix.c = c; matrix.d = d;
   child.style.transform = matrix.toString();
 }
+const isOpenPopover = (element: Element) => { try { return element.matches(':popover-open'); } catch { return false; } };
 const isVideo = (node: Node): node is HTMLVideoElement => (node as Element).tagName === 'VIDEO';
 type Mode = 'full' | 'fast';
 async function attempt(target: Element, accent: string, mode: Mode, deadline: number, region: Region): Promise<Blob | null> {
@@ -334,6 +335,9 @@ async function attempt(target: Element, accent: string, mode: Mode, deadline: nu
       async onCloneEachNode(cloned) {
         const original = copying.pop(), pending = original && videos.get(original);
         if (original?.nodeType === 1 && cloned.nodeType === 1 && cloned.nodeName !== original.nodeName && !/^(CANVAS|IFRAME)$/.test(original.nodeName)) paired = false;
+        // An open popover is hidden by the browser's own rule in a copy that is not open, and nothing else tells the copy it shows; the
+        // computed styles copied onto it already hold what that rule gave it (position, size, margin, border, background).
+        if (original?.nodeType === 1 && cloned.nodeType === 1 && paired && isOpenPopover(original as Element)) (cloned as Element).removeAttribute('popover');
         if (original && pending && paired) {
           for (const image of placeVideos(original, cloned, pending, copied, video => videoStandIn(video, region, scale)) as HTMLElement[]) {
             if (image.style.transform && image.style.transform !== 'none') before.set(image, image.style.transform);

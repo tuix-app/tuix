@@ -1,5 +1,17 @@
 # Widget changelog
 
+## 0.4.3
+
+- **Works on pages with a modal open.** A native modal `<dialog>` no longer makes the launcher unusable: the widget moves into the topmost open dialog and back to the body when it closes. While a modal dialog or a popover is open, the widget is in the top layer, above the page's layers and clear of ancestors with `transform`, `overflow` or `contain`. Where a modal library sets `inert` or `aria-hidden` on the widget, the widget takes it off again.
+- **Using the widget no longer closes a modal or loses focus.** Presses and focus inside the widget stop at its shadow root, so a modal that closes on an outside click or press stays open, and one that pulls focus back (Bootstrap, MUI, focus traps) no longer empties the comment field. Host listeners in the capture phase still see them.
+- **Open popovers are in screenshots.** A popover's backdrop is not drawn. A popover inside an ancestor with both `transform` and `overflow:hidden` may be missing.
+- **The widget never dims the page.** In the top layer the widget would get a backdrop of its own, and a page rule such as `::backdrop{background:rgba(0,0,0,.6)}` would paint it. The widget hides it, even against `!important` page rules.
+- **Page drags still end over the widget.** A release (`pointerup`, `mouseup`) is stopped only when its press began in the widget.
+- **The widget stays on top** when a dialog or popover is closed and opened again in the same task.
+- **Labels by the launcher.** While the pointer is near the launcher, a label names Reports and Settings, and one beside the launcher says what a click does. They are hidden on touch screens.
+- Not fixed: a `popover="auto"` popover still closes on any click outside it, the widget included.
+- The core bundle is 65,430 bytes gzipped.
+
 ## 0.4.2
 
 - **Hairlines and a denser conversation.** Borders in the panel, chat window, hover card, lists, forms and the settings flyout are the hairline (1px on 1x screens, half a pixel where the screen has two or more device pixels per CSS pixel); the launcher, menu dots, summary capsule, checkboxes and switches, pins and markers and the selection frame keep their heavier lines. Fields, selects and bordered buttons use it in the control colour. Messages lose their border: a reply from the reporter sits plain on the panel and a team reply keeps its soft fill. The close button is an icon without a border (same 44px target and name).

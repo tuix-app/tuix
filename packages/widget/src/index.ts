@@ -5,7 +5,8 @@ import { markersPinned } from './markers';
 import { mountSettings } from './settings';
 import { preferenceEvent, cleanFilter, readPreferences, type OpenFilter } from './preferences';
 import { recentlyActive } from './states';
-import { isolateKeys } from './keys';
+import { isolateKeys, isolatePresses } from './keys';
+import { keepOnTop } from './layer';
 import { Api } from './api';
 export { locate, resolve, routeKey } from './locators';
 export type { Config, Identity } from './types';
@@ -18,7 +19,7 @@ const quiet = new Set<string>();
 let config: Config | undefined, identity: Identity | undefined, host: HTMLElement | undefined;
 let root: ShadowRoot | undefined, launcher: HTMLButtonElement | undefined, core: Core | undefined;
 let returnFocus: HTMLElement | undefined;
-let loading: Promise<void> | undefined, generation = 0, opened = false;
+let loading: Promise<void> | undefined, generation = 0, opened = false, layer: (() => void) | undefined, presses: (() => void) | undefined;
 /** True while Settings hides a composer: the core then reports its panel hidden, which is not a close. */
 let suspending = false;
 /** Settings hides a visible composer (kept in memory) or closes any other feedback panel. */
@@ -75,6 +76,7 @@ function remove() {
   cancelIdle?.(); cancelIdle = undefined;
   prompt?.destroy(); prompt = undefined; pendingIssue = undefined;
   settings?.destroy(); settings = undefined;
+  layer?.(); presses?.(); layer = presses = undefined;
   generation++; core = undefined; host = undefined; root = undefined; launcher = undefined; loading = undefined; opened = false; activationStarted = undefined;
   client = undefined; flyoutOpen = false; openFilter = undefined;
   // Retire authority first; one failed cleanup must not prevent the next cleanup.
@@ -109,16 +111,16 @@ function mountLauncher() {
   try {
     host = document.createElement('tuix-widget');
     host.style.cssText = 'all:initial!important;position:fixed!important;inset:0!important;z-index:2147483646!important;pointer-events:none!important;';
-    root = host.attachShadow({ mode: 'closed' }); isolateKeys(root);
+    root = host.attachShadow({ mode: 'closed' }); isolateKeys(root); presses = isolatePresses(root);
     const style = document.createElement('style'); if (config.nonce) style.nonce = config.nonce;
-    style.textContent = ':host{all:initial}[hidden]{display:none!important}' + tokenCss + "#tuix-launcher{all:initial;" + crisp + ";box-sizing:border-box;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));width:44px;height:44px;border-radius:50%;background:var(--tx-surface);color:var(--tx-ink);border:1px solid var(--tx-line-control);cursor:pointer;pointer-events:auto;display:grid;place-items:center;font:600 13px/20px var(--tx-font);letter-spacing:0;transition:background-color .16s var(--tx-ease),border-color .16s var(--tx-ease),color .16s var(--tx-ease)}#tuix-launcher:hover,#tuix-launcher:focus-visible,#tuix-launcher[data-waiting],#tuix-launcher[aria-expanded=true],#tuix-launcher[data-mode=comment]{background:var(--tx-peach);border-color:var(--tx-peach);color:var(--tx-on-peach)}#tuix-launcher:focus-visible{outline:2px solid var(--tx-focus);outline-offset:3px;box-shadow:0 0 0 7px var(--tx-surface)}#tuix-launcher:disabled{cursor:wait}#tuix-launcher[aria-expanded=true],#tuix-launcher[data-mode=comment]{box-shadow:0 0 0 3px var(--tx-pin-ring),0 0 0 5px var(--tx-peach)}@media(prefers-reduced-motion:reduce){#tuix-launcher{transition:none}}";
+    style.textContent = ':host{all:initial}:host::backdrop{display:none!important}[hidden]{display:none!important}' + tokenCss + "#tuix-launcher{all:initial;" + crisp + ";box-sizing:border-box;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));width:44px;height:44px;border-radius:50%;background:var(--tx-surface);color:var(--tx-ink);border:1px solid var(--tx-line-control);cursor:pointer;pointer-events:auto;display:grid;place-items:center;font:600 13px/20px var(--tx-font);letter-spacing:0;transition:background-color .16s var(--tx-ease),border-color .16s var(--tx-ease),color .16s var(--tx-ease)}#tuix-launcher:hover,#tuix-launcher:focus-visible,#tuix-launcher[data-waiting],#tuix-launcher[aria-expanded=true],#tuix-launcher[data-mode=comment]{background:var(--tx-peach);border-color:var(--tx-peach);color:var(--tx-on-peach)}#tuix-launcher:focus-visible{outline:2px solid var(--tx-focus);outline-offset:3px;box-shadow:0 0 0 7px var(--tx-surface)}#tuix-launcher:disabled{cursor:wait}#tuix-launcher[aria-expanded=true],#tuix-launcher[data-mode=comment]{box-shadow:0 0 0 3px var(--tx-pin-ring),0 0 0 5px var(--tx-peach)}@media(prefers-reduced-motion:reduce){#tuix-launcher{transition:none}}";
     launcher = document.createElement('button'); launcher.id = 'tuix-launcher'; launcher.type = 'button'; launcher.setAttribute('aria-label', 'Open tuix feedback');
     launcher.style[config.position === 'bottom-left' ? 'left' : 'right'] = '16px';
     launcher.hidden = config.launcher === false;
     // The product wordmark, not a conversation icon: tuix marks elements, it is not a chat.
     launcher.textContent = 'tuix.';
     launcher.onclick = () => { if (opened) tuix.close(); else void commands.open(undefined, 'comment'); };
-    root.append(style, launcher); (document.body ?? document.documentElement).append(host);
+    root.append(style, launcher); (document.body ?? document.documentElement).append(host); layer = keepOnTop(host, root);
     settings = mountSettings(root, launcher, config, () => void tuix.open(), () => {
       window.dispatchEvent(new CustomEvent(preferenceEvent));
       if (config && markersPinned(config.project)) void loadCore(false);

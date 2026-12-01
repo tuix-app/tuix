@@ -41,10 +41,17 @@ it('reveals the reports and settings dots on hover, opens settings only on click
   expect(panel.querySelector('[data-action=reports]')).toBeNull();
   launcher.dispatchEvent(new MouseEvent('mouseenter'));
   expect(toggle.classList.contains('revealed')).toBe(true); expect(browse.classList.contains('revealed')).toBe(true);
+  // Words ride along with the dots: the dots' data-label and a launcher label, all decoration beside the aria-labels.
+  const tag = root.querySelector<HTMLElement>('.tuix-launcher-label')!;
+  expect(browse.dataset.label).toBe('Reports'); expect(toggle.dataset.label).toBe('Feedback settings');
+  expect(tag.textContent).toBe('Leave a comment'); expect(tag.getAttribute('aria-hidden')).toBe('true'); expect(tag.classList.contains('revealed')).toBe(true);
+  expect(root.querySelector('style')!.textContent).toContain('.tuix-menu-dot.revealed:after');
   await vi.advanceTimersByTimeAsync(1000); expect(panel.hidden).toBe(true);
   launcher.dispatchEvent(new MouseEvent('mouseleave')); toggle.dispatchEvent(new MouseEvent('mouseenter'));
   await vi.advanceTimersByTimeAsync(500); expect(toggle.classList.contains('revealed')).toBe(true);
   toggle.click(); expect(panel.hidden).toBe(false); expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  // The flyout opens where the labels would sit: they step aside.
+  expect(tag.hasAttribute('data-quiet')).toBe(true); expect(browse.hasAttribute('data-quiet')).toBe(true);
   // Report filters stay with the list; marker preferences form a named group.
   expect([...panel.querySelectorAll('legend')].map(legend => legend.textContent)).toEqual(['Appearance']);
   expect(panel.querySelector('[data-setting=show],[data-setting=author]')).toBeNull();
@@ -235,4 +242,18 @@ it('localizes group context and hides developer options outside local developmen
   expect(root.querySelector('#tuix-page-markers-title')!.textContent).toBe('Znaczniki na stronie');
   expect(root.querySelector('[data-setting=pinned]')!.closest('label')!.textContent).toContain('panelu uwag');
   expect(root.querySelector('#tuix-developer-options-title')).toBeNull();
+});
+
+it('hides the launcher label while a panel is open and speaks Polish and the left side', () => {
+  const host = document.createElement('div'); document.body.append(host);
+  const root = host.attachShadow({ mode: 'open' }), launcher = document.createElement('button'); root.append(launcher);
+  const settings = mountSettings(root, launcher, { project: 'tag', lang: 'pl', position: 'bottom-left' }, vi.fn(), vi.fn());
+  const tag = root.querySelector<HTMLElement>('.tuix-launcher-label')!;
+  expect(tag.textContent).toBe('Zostaw komentarz');
+  expect(root.querySelector('style')!.textContent).toContain('.tuix-launcher-label{all:initial;');
+  expect(root.querySelector('style')!.textContent).toContain('left:66px');
+  launcher.dispatchEvent(new MouseEvent('mouseenter')); expect(tag.hasAttribute('data-quiet')).toBe(false);
+  settings.active(true); expect(tag.hasAttribute('data-quiet')).toBe(true);
+  settings.active(false); expect(tag.hasAttribute('data-quiet')).toBe(false);
+  settings.destroy(); expect(root.querySelector('.tuix-launcher-label')).toBeNull();
 });

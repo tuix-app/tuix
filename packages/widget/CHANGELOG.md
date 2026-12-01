@@ -1,5 +1,10 @@
 # Widget changelog
 
+## 0.4.4
+
+- **Launcher labels fade after three seconds.** The label of a dot under the pointer or with focus stays. Moving away and back shows them again.
+- The core bundle is 65,479 bytes gzipped.
+
 ## 0.4.3
 
 - **Works on pages with a modal open.** A native modal `<dialog>` no longer makes the launcher unusable: the widget moves into the topmost open dialog and back to the body when it closes. While a modal dialog or a popover is open, the widget is in the top layer, above the page's layers and clear of ancestors with `transform`, `overflow` or `contain`. Where a modal library sets `inert` or `aria-hidden` on the widget, the widget takes it off again.

@@ -46,6 +46,9 @@ it('reveals the reports and settings dots on hover, opens settings only on click
   expect(browse.dataset.label).toBe('Reports'); expect(toggle.dataset.label).toBe('Feedback settings');
   expect(tag.textContent).toBe('Leave a comment'); expect(tag.getAttribute('aria-hidden')).toBe('true'); expect(tag.classList.contains('revealed')).toBe(true);
   expect(root.querySelector('style')!.textContent).toContain('.tuix-menu-dot.revealed:after');
+  // The labels fade three seconds after they show; a hovered or focused dot keeps its own.
+  expect(root.querySelector('style')!.textContent).toContain('animation:tuix-l .2s 3s forwards');
+  expect(root.querySelector('style')!.textContent).toContain('.tuix-menu-dot:is(:hover,:focus-visible):after{animation:none}');
   await vi.advanceTimersByTimeAsync(1000); expect(panel.hidden).toBe(true);
   launcher.dispatchEvent(new MouseEvent('mouseleave')); toggle.dispatchEvent(new MouseEvent('mouseenter'));
   await vi.advanceTimersByTimeAsync(500); expect(toggle.classList.contains('revealed')).toBe(true);

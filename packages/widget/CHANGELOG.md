@@ -1,5 +1,12 @@
 # Widget changelog
 
+## 0.4.2
+
+- **Hairlines and a denser conversation.** Borders in the panel, chat window, hover card, lists, forms and the settings flyout are the hairline (1px on 1x screens, half a pixel where the screen has two or more device pixels per CSS pixel); the launcher, menu dots, summary capsule, checkboxes and switches, pins and markers and the selection frame keep their heavier lines. Fields, selects and bordered buttons use it in the control colour. Messages lose their border: a reply from the reporter sits plain on the panel and a team reply keeps its soft fill. The close button is an icon without a border (same 44px target and name).
+- **Tighter spacing.** The panel's side padding is 12px, text is 14px, the title 17px, buttons 13px, and buttons and selects are 36px high with 8px corners. Where any pointer is coarse they stay 44px high. Times beside names are short (the time alone for today, otherwise day, month and time), with the full date in a tooltip.
+- The element highlight outline is 1px.
+- The core bundle is 64,570 bytes gzipped.
+
 ## 0.4.1
 
 - **Mark as done.** The thread's **Close** button is now **Mark as done** (Polish: "Oznacz jako załatwione"), so it is not mistaken for closing the widget. It is smaller and quieter and sits last. It still closes the conversation as Closed, not Fixed.

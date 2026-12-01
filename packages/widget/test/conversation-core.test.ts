@@ -170,15 +170,19 @@ it('keeps the quiet look in the stylesheets: one accent, hairlines, no dimmed te
   for (const [name, text] of files) {
     expect(text, name).not.toMatch(/--tx-(gold|aqua|s-|faint|peach-text)/);
     expect(text, name).not.toMatch(/backdrop-filter/);
-    for (const [, size] of text.matchAll(/font(?:-size)?:[^;}]*?(?<![\d.])(\d{1,2}(?:\.\d+)?)px/g)) expect(Number(size), `${name}: ${size}px`).toBeGreaterThanOrEqual(13);
+    // Nothing under 13px, except the 12px time on a message's name line and on an event line (0.4.2).
+    for (const [, selector, body] of text.matchAll(/([^{}]*)\{([^}]*)\}/g)) for (const [, size] of body.matchAll(/font(?:-size)?:[^;}]*?(?<![\d.])(\d{1,2}(?:\.\d+)?)px/g)) {
+      if (Number(size) === 12 && /time\s*$|time,/.test(selector.trim())) continue;
+      expect(Number(size), `${name}: ${selector.trim()} ${size}px`).toBeGreaterThanOrEqual(13);
+    }
     // No 2px or control-colour border around the chat: only inputs, buttons and the selection frame use the control line.
     expect(text, name).not.toMatch(/border[^:]*:\s*(1\.5|2)px solid var\(--tx-line\b/);
   }
   const css = files[0][1];
   // Text is dimmed with colour, never opacity: opacity appears only in animations and decorative layers.
   for (const [, rule] of css.matchAll(/([^{}]+\{[^}]*opacity:[^}]*\})/g)) expect(rule, rule).toMatch(/@keyframes|marker\.fill|tuix-enter|tuix-card|\bfrom\{|to\{/);
-  // --rl is the one hairline: 1px (0.5px at two device pixels per CSS pixel) in line-soft.
-  expect(css).toMatch(/--rl:var\(--tx-hairline\) solid var\(--tx-line-soft\)/);
+  // --rl is the one hairline: 1px (0.5px at two device pixels per CSS pixel) in line; --rc is the same in the control colour.
+  expect(css).toMatch(/--rl:var\(--tx-hairline\) solid var\(--tx-line\);--rc:var\(--tx-hairline\) solid var\(--tx-line-control\)/);
   expect(css).toMatch(/\.panel\{[^}]*border-left:var\(--rl\)/);
   expect(css).toMatch(/\.chat-window\{[^}]*border:var\(--rl\)/);
   expect(css).toMatch(/button\.hover-card\{[^}]*border:var\(--rl\)/);

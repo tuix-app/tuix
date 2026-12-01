@@ -14,6 +14,14 @@ export const CloseIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="curr
 
 /** Times without seconds: "Nov 22, 3:18 PM". */
 const stamp: Intl.DateTimeFormatOptions = { dateStyle: 'medium', timeStyle: 'short' };
+/** The short stamp beside a name: the time alone for today (the viewer's local day), else day, month and time, with the year only when it is not this year. 12 or 24 hours follow the locale. */
+export function shortStamp(iso: string, lang?: string, now: number = Date.now()) {
+  const at = new Date(iso), today = new Date(now);
+  if (at.toDateString() === today.toDateString()) return at.toLocaleTimeString(lang, { timeStyle: 'short' });
+  return at.toLocaleString(lang, { day: 'numeric', month: 'short', ...(at.getFullYear() === today.getFullYear() ? {} : { year: 'numeric' }), hour: 'numeric', minute: '2-digit' });
+}
+/** A `<time>` with the short stamp as text and the full one as its title. */
+const Stamp = ({ at, lang }: { at: string; lang?: string }) => <time dateTime={at} title={new Date(at).toLocaleString(lang, stamp)}>{shortStamp(at, lang)}</time>;
 /** Everything said so far, in time order: the replies, and the small lines for takes, passes without a reply, urgent changes and decisions. Text nodes only; mentions are chips. */
 export function ThreadComments({ comments, timeline = [], older = false, lang, t }: { comments: NonNullable<Issue['comments']>; timeline?: Issue['timeline']; older?: boolean; lang?: string; t: T }) {
   // With earlier replies still on the server, events before the oldest reply on screen belong to that earlier page.
@@ -21,7 +29,7 @@ export function ThreadComments({ comments, timeline = [], older = false, lang, t
   const items: { at: number; node: ComponentChildren; key: string }[] = comments.map(comment => ({ at: Date.parse(comment.inserted_at), key: comment.id, node: <Message comment={comment} lang={lang} t={t}/> }));
   for (const event of timeline) {
     const text = eventLine(event, lang), at = Date.parse(event.at);
-    if (text && at >= first) items.push({ at, key: 'e' + event.id, node: <p class="event-line">{text}<time dateTime={event.at}>{new Date(event.at).toLocaleString(lang, stamp)}</time></p> });
+    if (text && at >= first) items.push({ at, key: 'e' + event.id, node: <p class="event-line">{text}<Stamp at={event.at} lang={lang}/></p> });
   }
   // Replies keep the server's order among themselves; a stable sort slots events between them by time.
   items.sort((a, b) => a.at - b.at);
@@ -30,7 +38,7 @@ export function ThreadComments({ comments, timeline = [], older = false, lang, t
 
 function Message({ comment, lang, t }: { comment: NonNullable<Issue['comments']>[number]; lang?: string; t: T }) {
   const sent = sentLine(comment, lang);
-  return <article class="comment"><div class="issue-meta"><strong>{comment.author.name}</strong>{comment.pending && <span role="status">{t.sending}</span>}{comment.team && <span class="role">{t.team}</span>}{sent && <span class="sent">{sent}</span>}<time>{new Date(comment.inserted_at).toLocaleString(lang, stamp)}</time></div><p><CommentText comment={comment}/></p></article>;
+  return <article class={comment.team ? 'comment team' : 'comment'}><div class="issue-meta"><strong>{comment.author.name}</strong>{comment.pending && <span role="status">{t.sending}</span>}{comment.team && <span class="role">{t.team}</span>}{sent && <span class="sent">{sent}</span>}<Stamp at={comment.inserted_at} lang={lang}/></div><p><CommentText comment={comment}/></p></article>;
 }
 
 /** The one turn line: a small peach dot when it is the viewer's turn, then the words. Nothing for a server that sends no turn. */

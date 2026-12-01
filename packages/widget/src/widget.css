@@ -2,11 +2,11 @@
    visitor's light or dark setting. Class names are part of the tested surface: restyle here, keep the markup in core.tsx stable.
    One accent: peach marks the viewer's turn (the dot, the turn line's dot, the launcher's count) and the one primary button; everything
    else is ink, muted ink and hairlines. Sizes and line boxes are whole pixels; text is never dimmed with opacity. */
-.tuix-app{all:initial;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font:450 15px/22px var(--tx-font);color:var(--tx-ink);pointer-events:none;--rl:var(--tx-hairline) solid var(--tx-line-soft)}
+.tuix-app{all:initial;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font:450 14px/20px var(--tx-font);color:var(--tx-ink);pointer-events:none;--rl:var(--tx-hairline) solid var(--tx-line);--rc:var(--tx-hairline) solid var(--tx-line-control);--ctl:36px;--gutter:12px}
 .tuix-app *{box-sizing:border-box}
 .tuix-app [hidden]{display:none!important}
 .tuix-app button,.tuix-app input,.tuix-app textarea,.tuix-app select{all:revert;box-sizing:border-box;font:inherit;letter-spacing:normal;color:inherit}
-.tuix-app button{cursor:pointer;border:1px solid var(--tx-line-control);background:transparent;color:var(--tx-ink);padding:0 16px;border-radius:12px;min-height:44px;font-weight:600;font-size:14px;line-height:20px;pointer-events:auto;transition:border-color .2s,background-color .2s}
+.tuix-app button{cursor:pointer;border:var(--rc);background:transparent;color:var(--tx-ink);padding:0 14px;border-radius:8px;min-height:var(--ctl);font-weight:600;font-size:13px;line-height:20px;pointer-events:auto;transition:border-color .2s,background-color .2s}
 .tuix-app button:hover{border-color:var(--tx-ink)}
 .tuix-app button:disabled{color:var(--tx-muted);border-color:var(--tx-line);cursor:wait}
 .tuix-app button.primary{background:var(--tx-peach);color:var(--tx-on-peach);border-color:var(--tx-peach)}
@@ -15,8 +15,8 @@
 .tuix-app :focus-visible{outline:2px solid var(--tx-focus);outline-offset:3px}
 .tuix-app ::selection{background:var(--tx-accent-soft);color:var(--tx-ink)}
 .tuix-app input,.tuix-app textarea{caret-color:var(--tx-ink)}
-.tuix-app h2{font-size:20px;line-height:26px;letter-spacing:-.015em;margin:0;font-weight:600;text-wrap:balance}
-.tuix-app h3{font-size:15px;line-height:22px;font-weight:600;margin:0 0 8px}
+.tuix-app h2{font-size:17px;line-height:22px;letter-spacing:-.015em;margin:0;font-weight:600;text-wrap:balance}
+.tuix-app h3{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px}
 .tuix-app p{margin:0 0 12px;overflow-wrap:anywhere}
 .tuix-app .muted{color:var(--tx-muted);font-size:13px;line-height:20px}
 .tuix-app code{font-family:var(--tx-mono);font-size:13px;line-height:20px;color:var(--tx-ink)}
@@ -26,34 +26,37 @@
 .tuix-app .panel,.tuix-app .composer{position:fixed;pointer-events:auto;background:var(--tx-surface);color:var(--tx-ink);overflow:auto;scrollbar-color:var(--tx-line) transparent;overscroll-behavior:contain}
 .tuix-app .panel{right:0;top:0;bottom:calc(72px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));width:360px;max-width:100vw;display:flex;flex-direction:column;border-left:var(--rl);border-bottom:var(--rl);border-bottom-left-radius:18px;box-shadow:var(--tx-shadow-panel);}
 .tuix-app .panel.left{right:auto;left:0;border-left:0;border-right:var(--rl);border-radius:0 0 18px 0}
-.tuix-app header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;border-bottom:var(--rl)}
-.tuix-app .icon-button{padding:0;min-height:44px;width:44px;flex:none;display:grid;place-items:center;border:1px solid var(--tx-line-control);border-radius:12px;background:transparent}
+.tuix-app header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 10px;border-bottom:var(--rl)}
+.tuix-app .icon-button{padding:0;min-height:44px;width:44px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--tx-muted)}
+.tuix-app .icon-button:hover{border:0;color:var(--tx-ink)}
+.tuix-app header>.icon-button{margin:-6px -6px -6px 0}
 .tuix-app svg{width:20px;height:20px;display:block}
 .tuix-app .icon-button svg{width:16px;height:16px}
-.tuix-app .content{padding:20px;overflow:auto;flex:1}
-.tuix-app .toolbar{padding:16px 20px;border-bottom:var(--rl);display:flex;flex-wrap:wrap;gap:12px}
-.tuix-app label{display:grid;gap:8px;font-size:13px;line-height:20px;font-weight:600}
-/* Inputs are the one place a heavier line stays: 1px in the control colour (3:1), focus drawn by the ring so nothing shifts. */
-.tuix-app input,.tuix-app textarea,.tuix-app select{width:100%;border:1px solid var(--tx-line-control);border-radius:12px;background:var(--tx-surface);color:var(--tx-ink);padding:9px 12px;font-size:15px;line-height:22px;font-weight:450;min-height:44px;color-scheme:var(--tx-scheme)}
+.tuix-app .content{padding:10px var(--gutter);overflow:auto;flex:1}
+.tuix-app .toolbar{padding:12px var(--gutter);border-bottom:var(--rl);display:flex;flex-wrap:wrap;gap:12px}
+.tuix-app label{display:grid;gap:4px;font-size:13px;line-height:20px;font-weight:600}
+/* Fields, selects and bordered buttons share the hairline in the control colour (3:1): 1px on 1x screens, half a pixel on 2x. Focus is drawn by the ring so nothing shifts. */
+.tuix-app input,.tuix-app textarea,.tuix-app select{width:100%;border:var(--rc);border-radius:8px;background:var(--tx-surface);color:var(--tx-ink);padding:7px 10px;font-size:14px;line-height:20px;font-weight:450;min-height:var(--ctl);color-scheme:var(--tx-scheme)}
 /* The drawn chevron keeps a gap from the right border (the native one sits against it). */
-.tuix-app select:not([multiple]){appearance:none;background-image:var(--tx-chevron);background-repeat:no-repeat;background-size:10px 6px;background-position:right 14px center;padding-right:40px}
-.tuix-app textarea{resize:vertical;min-height:100px}
-.tuix-app input[type=checkbox]:not([role=switch]){appearance:none;flex:none;display:inline-grid;place-content:center;width:20px;height:20px;min-height:0;padding:0;margin:0;border-radius:6px}
+.tuix-app select:not([multiple]){appearance:none;background-image:var(--tx-chevron);background-repeat:no-repeat;background-size:10px 6px;background-position:right 12px center;padding-right:36px}
+.tuix-app textarea{resize:vertical;min-height:64px}
+.tuix-app .composer textarea{min-height:100px}
+.tuix-app input[type=checkbox]:not([role=switch]){appearance:none;flex:none;display:inline-grid;place-content:center;width:20px;height:20px;min-height:0;padding:0;margin:0;border-width:1px;border-radius:6px}
 .tuix-app input[type=checkbox]:not([role=switch]):checked{background:var(--tx-ink);border-color:var(--tx-ink)}
 .tuix-app input[type=checkbox]:not([role=switch]):checked:after{content:"";width:10px;height:5px;margin-top:-2px;border-left:2px solid var(--tx-surface);border-bottom:2px solid var(--tx-surface);transform:rotate(-45deg)}
-.tuix-app form{display:grid;gap:16px}
-.tuix-app .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
-.tuix-app .notice{padding:12px 16px;background:var(--tx-raised);color:var(--tx-ink);margin-bottom:16px;border:var(--rl);border-radius:12px}
+.tuix-app form{display:grid;gap:12px}
+.tuix-app .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.tuix-app .notice{padding:10px 12px;background:var(--tx-raised);color:var(--tx-ink);margin-bottom:16px;border:var(--rl);border-radius:10px}
 .tuix-app .error{color:var(--tx-err)}
 .tuix-app .empty{padding:36px 0}
 
 /* Report list: rows of words between hairlines. A peach dot says it is your turn; Fix ready and Fixed are quiet words. */
 .tuix-app .issue-list{list-style:none;margin:0;padding:0;border-top:var(--rl)}
 .tuix-app .issue-list li{border-bottom:var(--rl)}
-.tuix-app .issue-item{display:grid;gap:2px;text-align:left;width:100%;background:transparent;border:0;border-radius:0;padding:12px 0;min-height:44px;font-weight:450}
+.tuix-app .issue-item{display:grid;gap:2px;text-align:left;width:100%;background:transparent;border:0;border-radius:0;padding:12px 0;min-height:var(--ctl);font-weight:450}
 .tuix-app .issue-item:hover strong{text-decoration:underline;text-underline-offset:3px}
 .tuix-app .row-title{display:flex;align-items:center;gap:8px;min-width:0}
-.tuix-app .row-title strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:15px;line-height:22px}
+.tuix-app .row-title strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:14px;line-height:20px}
 .tuix-app .issue-number{flex:none;font-size:13px;line-height:20px;color:var(--tx-muted);font-variant-numeric:tabular-nums}
 .tuix-app .row-word{flex:none;margin-left:auto;padding-left:8px;font-size:13px;line-height:20px;color:var(--tx-muted);white-space:nowrap}
 .tuix-app .row-message{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px;color:var(--tx-ink);padding-left:0}
@@ -64,15 +67,15 @@
 /* Urgent: the dashboard's small ink diamond and the word. */
 .tuix-app .urgent-mark{flex:none;font-size:13px;line-height:20px;font-weight:600;color:var(--tx-ink)}
 .tuix-app .urgent-mark:before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;vertical-align:1px;background:var(--tx-ink);transform:rotate(45deg)}
-.tuix-app .urgent-field{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
+.tuix-app .urgent-field{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:var(--ctl)}
 .tuix-app .urgent-field input{width:20px}
 .tuix-app .report-filters{display:block}
 .tuix-app .report-filter{min-width:0;border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}
 .tuix-app .report-filter legend{margin-bottom:8px;font-size:13px;line-height:20px;font-weight:600;color:var(--tx-muted)}
-.tuix-app .segmented button{min-height:44px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600}
+.tuix-app .segmented button{padding:0 12px;font-size:13px}
 .tuix-app .segmented button[aria-pressed=true]{background:var(--tx-pick);border-color:var(--tx-ink);color:var(--tx-ink)}
 .tuix-app .page-report-group{padding-block:16px;border-bottom:var(--rl)}
-.tuix-app .page-report-group h3{margin:0;font-size:15px;overflow-wrap:anywhere}
+.tuix-app .page-report-group h3{margin:0;font-size:14px;overflow-wrap:anywhere}
 .tuix-app .page-report-group p{margin:4px 0 12px}
 .tuix-app .page-report-group ul{list-style:none;margin:0;padding:0}
 .tuix-app .page-report-group li{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-block:12px}
@@ -83,31 +86,34 @@
 .tuix-app .thread-state{margin:12px 0 4px}
 .tuix-app .thread-state:focus{outline:none}
 .tuix-app .design-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:8px 0}.tuix-app .design-row a{font-weight:600}.tuix-app .design-row code{overflow-wrap:anywhere}
-.tuix-app .thread-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
-.tuix-app .comment{margin:0;padding:16px 0;border-top:var(--rl)}
-.tuix-app .comment p{white-space:pre-wrap;margin:4px 0 0}
+.tuix-app .thread-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.tuix-app .comment{margin:6px 0 0;padding:9px 10px;border-radius:10px}
+.tuix-app .comment:first-child{margin-top:0}
+.tuix-app .comment.team{background:var(--tx-raised)}
+.tuix-app .comment p{white-space:pre-wrap;margin:1px 0 0}
 .tuix-app .comment .issue-meta strong{color:var(--tx-ink);font-weight:600}
-.tuix-app .comment time,.tuix-app .event-line time{margin-left:auto;font-size:13px;line-height:20px;color:var(--tx-muted)}
-.tuix-app .event-line{display:flex;flex-wrap:wrap;gap:0 8px;margin:0;padding:8px 0;font-size:13px;line-height:20px;color:var(--tx-muted)}
+/* The name line: who on the left, the time at the right edge, in muted tabular figures. */
+.tuix-app .comment time,.tuix-app .event-line time{margin-left:auto;font-size:12px;line-height:20px;font-weight:450;color:var(--tx-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tuix-app .event-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:6px 0 0;padding:6px 10px;font-size:13px;line-height:20px;color:var(--tx-muted)}
 .tuix-app .role{color:var(--tx-muted)}
 .tuix-app .sent{color:var(--tx-ink);font-weight:600}
 /* Mentions: "@Name" in a reply (the "@" stays, so it never relies on colour) and the composer's suggestions, listed under the textarea at full width, up to six rows. */
 .tuix-app .mention{background:var(--tx-raised);color:var(--tx-ink);border-radius:6px;padding:0 .3em;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .tuix-app .mention-field{display:grid;gap:8px}
 .tuix-app .mention-field p{margin:0}
-.tuix-app .mention-list{list-style:none;margin:0;padding:4px;scroll-margin:12px;max-height:236px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--tx-line-control);border-radius:12px;background:var(--tx-surface)}
-.tuix-app .mention-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 8px;border-radius:8px;cursor:pointer;font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.tuix-app .mention-list{list-style:none;margin:0;padding:4px;scroll-margin:12px;max-height:236px;overflow:auto;overscroll-behavior:contain;border:var(--rc);border-radius:8px;background:var(--tx-surface)}
+.tuix-app .mention-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--ctl);padding:8px 8px;border-radius:6px;cursor:pointer;font-size:14px;line-height:20px;overflow-wrap:anywhere}
 .tuix-app .mention-list li:hover{background:var(--tx-raised)}
 .tuix-app .mention-list [aria-selected=true]{background:var(--tx-pick);outline:1px solid var(--tx-ink);outline-offset:-1px}
 .tuix-app .mention-list .role{font-size:13px}
 .tuix-app .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tuix-app .fix-pending{margin:8px 0 0;color:var(--tx-muted);font-size:13px;line-height:20px}
-.tuix-app .thread-actions{margin:16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.tuix-app .closed-note{margin:16px 0;padding-top:16px;border-top:var(--rl)}
+.tuix-app .thread-actions{margin:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tuix-app .closed-note{margin:12px 0;padding-top:12px;border-top:var(--rl)}
 .tuix-app .closed-note p{margin:0 0 12px}
 .tuix-app .closed-note .thread-actions{margin:0}
 .tuix-app .state-note{margin:16px 0}
-.tuix-app details{border-top:var(--rl);padding:16px 0;font-size:13px;line-height:20px}
+.tuix-app details{border-top:var(--rl);padding:12px 0;font-size:13px;line-height:20px}
 .tuix-app summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 .tuix-app img{max-width:100%;height:auto;border-radius:8px;display:block;margin:12px 0}
 .tuix-app .evidence{margin:16px 0}
@@ -117,17 +123,17 @@
 .tuix-app .evidence-preview img[hidden]{display:none}
 .tuix-app .evidence-preview img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;margin:0}
 .tuix-app .evidence-unavailable{display:block;padding:20px;color:var(--tx-muted);font-size:13px;line-height:20px;overflow-wrap:anywhere}
-.tuix-app .text-button{min-height:44px;padding:4px 8px;border:0;background:transparent;color:var(--tx-ink);font-size:13px;line-height:20px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tuix-app .text-button{min-height:var(--ctl);padding:4px 8px;border:0;background:transparent;color:var(--tx-ink);font-size:13px;line-height:20px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .tuix-app .text-button:hover{background:transparent}
 
 /* Updates on your reports: a quiet block, no box */
-.tuix-app .updates{margin:0 0 20px;padding:0 0 16px;border-bottom:var(--rl)}
+.tuix-app .updates{margin:0 0 12px;padding:0 0 12px;border-bottom:var(--rl)}
 .tuix-app .updates-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;margin-bottom:8px}
 .tuix-app .updates-head .text-button{white-space:nowrap;margin-left:auto}
 .tuix-app .updates-head h3{margin:0;font-size:14px;line-height:20px}
 .tuix-app .update-list{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--tx-line) transparent}
 .tuix-app .update-list li+li{border-top:var(--rl)}
-.tuix-app .update-item{display:grid;gap:2px;width:100%;text-align:left;background:transparent;border:0;border-radius:0;padding:8px 0;min-height:44px;color:inherit;text-decoration:none;font-weight:450}
+.tuix-app .update-item{display:grid;gap:2px;width:100%;text-align:left;background:transparent;border:0;border-radius:0;padding:8px 0;min-height:var(--ctl);color:inherit;text-decoration:none;font-weight:450}
 .tuix-app .update-item:hover strong{text-decoration:underline;text-underline-offset:3px}
 .tuix-app .update-item strong{font-size:13px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
 .tuix-app .update-kind{font-size:13px;line-height:20px;font-weight:600;color:var(--tx-muted)}
@@ -138,7 +144,7 @@
 .tuix-app .switch-row input[role=switch]:checked{background:var(--tx-ink);border-color:var(--tx-ink)}
 .tuix-app .switch-row input[role=switch]:checked:after{transform:translateX(14px);background:var(--tx-surface)}
 .tuix-app .schedule-row{display:grid;gap:8px;margin-top:8px;font-size:13px;line-height:20px;font-weight:600}
-.tuix-app .schedule-row select{min-height:44px;padding-block:8px;font-size:13px}
+.tuix-app .schedule-row select{padding-block:7px;font-size:13px}
 
 /* Settings flyout: updates and the quiet Open tuix.app link render into its slot */
 .tuix-app.flyout-extra{display:block;pointer-events:auto;font:450 13px/20px var(--tx-font);color:var(--tx-ink)}
@@ -150,19 +156,19 @@
 .tuix-app .app-link:hover{color:var(--tx-ink);text-decoration-color:currentColor}
 
 /* Developer tools, fix and verify */
-.source-tools{margin-top:16px;padding-top:16px;border-top:var(--rl)}.source-tools code{overflow-wrap:anywhere}.source-tools>a{display:inline-flex;align-items:center;min-height:44px;color:var(--tx-ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}.source-tools form{display:grid;gap:12px}.source-tools input{width:100%;box-sizing:border-box}
-.fix-tools{margin:16px 0;padding:16px 0;border-top:var(--rl);border-bottom:var(--rl)}.fix-tools form{display:grid;gap:12px;margin-top:12px}.fix-tools p{margin:0}.fix-tools code{overflow-wrap:anywhere}.fix-tools>summary{min-height:44px;padding:12px 0;box-sizing:border-box}
-.verify-tools{margin:16px 0 0;padding:16px 0;border-top:var(--rl)}.verify-tools h3{font-size:15px;margin:0 0 8px}.verify-tools form{display:grid;gap:16px}.fix-note{margin:16px 0}.fix-note p{white-space:pre-wrap;overflow-wrap:anywhere}.verification-actions{display:flex;flex-wrap:wrap;gap:8px}.verification-actions button{flex:1}.tuix-app .verify-tools img{max-height:180px}
+.source-tools{margin-top:12px;padding-top:12px;border-top:var(--rl)}.source-tools code{overflow-wrap:anywhere}.source-tools>a{display:inline-flex;align-items:center;min-height:var(--ctl);color:var(--tx-ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}.source-tools form{display:grid;gap:12px}.source-tools input{width:100%;box-sizing:border-box}
+.fix-tools{margin:16px 0;padding:12px 0;border-top:var(--rl);border-bottom:var(--rl)}.fix-tools form{display:grid;gap:12px;margin-top:12px}.fix-tools p{margin:0}.fix-tools code{overflow-wrap:anywhere}.fix-tools>summary{min-height:var(--ctl);padding:12px 0;box-sizing:border-box}
+.verify-tools{margin:12px 0 0;padding:12px 0;border-top:var(--rl)}.verify-tools h3{font-size:14px;margin:0 0 8px}.verify-tools form{display:grid;gap:12px}.fix-note{margin:16px 0}.fix-note p{white-space:pre-wrap;overflow-wrap:anywhere}.verification-actions{display:flex;flex-wrap:wrap;gap:8px}.verification-actions button{flex:1}.tuix-app .verify-tools img{max-height:180px}
 
 /* Composer */
 .tuix-app .panel.composer{width:360px;max-width:100vw;max-height:none!important;padding:0;top:0!important;bottom:calc(72px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));left:auto!important;right:0!important;display:flex;flex-direction:column;overflow:hidden}
 .tuix-app .panel.composer.left{left:0!important;right:auto!important}
-.tuix-app .panel.composer header{flex:none;padding:20px;margin:0}
-.tuix-app .panel.composer form{padding:20px;overflow:auto;scrollbar-color:var(--tx-line) transparent}
-.tuix-app .composer .actions{position:sticky;bottom:-20px;background:var(--tx-surface);padding:12px 0 4px;margin-bottom:-4px}
-.tuix-app .selection-summary{display:grid;gap:8px;padding:0 0 16px;border-bottom:var(--rl);font-size:13px;line-height:20px;color:var(--tx-muted)}
+.tuix-app .panel.composer header{flex:none;padding:12px 12px 10px;margin:0}
+.tuix-app .panel.composer form{padding:10px var(--gutter) 12px;overflow:auto;scrollbar-color:var(--tx-line) transparent}
+.tuix-app .composer .actions{position:sticky;bottom:-12px;background:var(--tx-surface);padding:10px 0 4px;margin-bottom:-4px}
+.tuix-app .selection-summary{display:grid;gap:6px;padding:0 0 12px;border-bottom:var(--rl);font-size:13px;line-height:20px;color:var(--tx-muted)}
 .tuix-app .selection-summary p{margin:0}
-.tuix-app .selection-summary button{justify-self:start;min-height:44px;padding:0 12px;font-size:13px}
+.tuix-app .selection-summary button{justify-self:start;padding:0 12px}
 .tuix-app .composer-evidence{display:grid;gap:8px;padding:12px 0 0;border-top:var(--rl)}
 .tuix-app .composer-evidence h3{margin:0;font-size:14px;line-height:20px}
 .tuix-app .composer-evidence p{margin:0;font-size:13px;line-height:20px;color:var(--tx-muted)}
@@ -172,8 +178,8 @@
 /* Picking: the selection frame is the one heavier line, and keeps the peach so it shows on any page */
 .tuix-app .pick-surface{position:fixed;inset:0;pointer-events:auto;cursor:crosshair;box-shadow:inset 0 0 0 3px var(--tx-peach)}
 .tuix-app .pick-surface.touch{pointer-events:none}
-.tuix-app .highlight{position:fixed;pointer-events:none;border:2px solid var(--tx-peach);border-radius:8px;background:var(--tx-hl-fill);box-shadow:none}
-.tuix-app .highlight span{position:absolute;left:-2px;bottom:calc(100% + 6px);background:var(--tx-peach);color:var(--tx-on-peach);font:500 13px/20px var(--tx-mono);padding:2px 8px;border-radius:8px;white-space:nowrap}
+.tuix-app .highlight{position:fixed;pointer-events:none;border:1px solid var(--tx-peach);border-radius:8px;background:var(--tx-hl-fill);box-shadow:none}
+.tuix-app .highlight span{position:absolute;left:-1px;bottom:calc(100% + 6px);background:var(--tx-peach);color:var(--tx-on-peach);font:500 13px/20px var(--tx-mono);padding:2px 8px;border-radius:8px;white-space:nowrap}
 .tuix-app .picker-hint{position:fixed;top:20px;left:0;right:0;margin-inline:auto;pointer-events:none;background:var(--tx-surface);color:var(--tx-ink);border:var(--rl);border-radius:16px;padding:12px 16px;max-width:calc(100vw - 24px);width:max-content;display:flex;align-items:center;gap:20px;box-shadow:var(--tx-shadow);}
 .tuix-app .picker-hint p{margin:0;display:grid;gap:2px}
 .tuix-app .picker-hint strong{font-size:14px;line-height:20px;font-weight:600}
@@ -183,7 +189,7 @@
 .tuix-app .pick-confirm p{margin:0;display:grid;gap:2px;font-size:13px;line-height:20px}
 .tuix-app .pick-confirm strong{overflow-wrap:anywhere;font-family:var(--tx-mono);font-weight:500;color:var(--tx-ink)}
 .tuix-app .pick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tuix-app .pick-actions button{min-height:44px}
+.tuix-app .pick-actions button{min-height:var(--ctl)}
 @media(min-width:560px){.tuix-app .pick-confirm{left:auto;right:76px;width:360px}.tuix-app .pick-confirm.left{right:auto;left:76px}}
 
 /* Dots: a small flat mark on the page. Filled peach is your turn; a muted outline is open; a smaller one is closed (shown under All).
@@ -204,7 +210,7 @@
 .tuix-app .marker.fill[data-state=turn]:before{background:var(--tx-peach);opacity:.4}
 .tuix-app .marker.fill.active{border-width:3px}
 /* Hover card: "#n title", the turn line and one line of the newest message, beside its marker. A button, since clicking it opens the conversation; the size matches CARD_W in core.tsx. */
-.tuix-app button.hover-card{position:fixed;overflow:hidden;width:272px;max-width:calc(100vw - 16px);min-height:0;padding:12px 16px;display:grid;gap:4px;text-align:left;font-size:13px;line-height:20px;font-weight:450;background:var(--tx-surface);color:var(--tx-ink);border:var(--rl);border-radius:12px;box-shadow:var(--tx-shadow);}
+.tuix-app button.hover-card{position:fixed;overflow:hidden;width:272px;max-width:calc(100vw - 16px);min-height:0;padding:10px 12px;display:grid;gap:4px;text-align:left;font-size:13px;line-height:20px;font-weight:450;background:var(--tx-surface);color:var(--tx-ink);border:var(--rl);border-radius:12px;box-shadow:var(--tx-shadow);}
 .tuix-app .card-title{display:flex;align-items:center;gap:8px;min-width:0}
 .tuix-app .card-title strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px;font-weight:600}
 .tuix-app .unread-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--tx-ink)}
@@ -217,33 +223,34 @@
 /* Chat window: a conversation beside its element. Position and max-height come from placeChat in chat-placement.ts; the width matches CHAT_W. */
 .tuix-app .chat-window{position:fixed;width:320px;max-width:calc(100vw - 16px);display:flex;flex-direction:column;pointer-events:auto;background:var(--tx-surface);color:var(--tx-ink);border:var(--rl);border-radius:16px;box-shadow:var(--tx-shadow);overflow:hidden;font-size:14px;line-height:20px;}
 .tuix-app .chat-window:focus{outline:none}
-.tuix-app .chat-window header{flex:none;align-items:flex-start;padding:12px 12px 8px 16px;gap:8px;border-bottom:0}
+.tuix-app .chat-window header{flex:none;align-items:flex-start;padding:12px 12px 8px;gap:8px;border-bottom:0}
 .tuix-app .chat-title{display:grid;justify-items:start;gap:4px;min-width:0}
 .tuix-app .chat-window h2{font-size:15px;line-height:22px;letter-spacing:0;overflow-wrap:anywhere}
-.tuix-app .chat-window .icon-button{min-height:36px;width:36px;border-radius:10px}
-.tuix-app .chat-body{flex:1;min-height:0;overflow:auto;padding:0 16px 8px;scrollbar-color:var(--tx-line) transparent}
+.tuix-app .chat-window .icon-button{min-height:36px;width:36px;margin:0}
+.tuix-app .chat-body{flex:1;min-height:0;overflow:auto;padding:0 var(--gutter) 8px;scrollbar-color:var(--tx-line) transparent}
 .tuix-app .chat-body>p{margin:8px 0}
 .tuix-app .chat-report{white-space:pre-wrap;padding:8px 0 12px;margin:0}
-.tuix-app .chat-window .comment{margin:0;padding:12px 0}
-.tuix-app .chat-window .verify-tools{margin:8px 0;padding:12px 0}
-.tuix-app .chat-window .verification-actions button{min-height:36px;padding:0 12px;font-size:13px}
+.tuix-app .chat-window .comment{margin:6px 0 0;padding:9px 10px}
+.tuix-app .chat-window .comment:first-child{margin-top:0}
+.tuix-app .chat-window .verify-tools{margin:8px 0;padding:10px 0}
+.tuix-app .chat-window .verification-actions button{padding:0 12px}
 .tuix-app .chat-window textarea{min-height:64px;font-size:14px;line-height:20px}
-.tuix-app .chat-window footer{flex:none;display:grid;gap:8px;padding:12px 16px 8px;border-top:var(--rl);max-height:50vh;overflow:auto;scrollbar-color:var(--tx-line) transparent}
+.tuix-app .chat-window footer{flex:none;display:grid;gap:6px;padding:10px var(--gutter) 8px;border-top:var(--rl);max-height:50vh;overflow:auto;scrollbar-color:var(--tx-line) transparent}
 /* A short list keeps the replies in sight while a mention is picked. */
 .tuix-app .chat-window .mention-list{max-height:140px}
-.tuix-app .chat-window footer form{gap:8px}
+.tuix-app .chat-window footer form{gap:6px}
 .tuix-app .chat-window footer .primary{justify-self:end}
 .tuix-app .chat-window .thread-actions,.tuix-app .chat-window .closed-note{margin:0;padding-top:0;border-top:0}
-.tuix-app .chat-window .thread-actions button{min-height:36px;padding:0 12px;font-size:13px}
+.tuix-app .chat-window .thread-actions button{padding:0 12px}
 .tuix-app .thread-actions button.done-action{min-height:32px;padding:0 8px;border-color:transparent;font-size:13px;font-weight:500;color:var(--tx-muted);margin-left:auto}
 .tuix-app .thread-actions button.done-action:hover{border-color:var(--tx-line-control);color:var(--tx-ink)}
 .tuix-app .thread-actions button.done-action:disabled{color:var(--tx-line-control);border-color:var(--tx-line);cursor:wait}
 /* Send to beside Send: the primary action last, as in the other action rows. */
-.tuix-app .reply-actions{display:flex;flex-wrap:wrap;align-items:end;justify-content:flex-end;gap:8px}
+.tuix-app .reply-actions{display:flex;flex-wrap:wrap;align-items:end;justify-content:flex-end;gap:6px}
 .tuix-app .reply-actions .send-to{flex:1 1 140px;min-width:0}
-.tuix-app .chat-window footer .text-button{justify-self:start;min-height:36px}
+.tuix-app .chat-window footer .text-button{justify-self:start}
 /* A finger needs 44px: the pin's hit area grows around the drawn dot, and the compact controls of the chat window (36px under a mouse) grow with it. */
-@media(pointer:coarse){.tuix-app button.pin:after{content:"";position:absolute;inset:-8px;border-radius:50%}.tuix-app .chat-window .thread-actions button,.tuix-app .thread-actions button.done-action,.tuix-app .chat-window .verification-actions button,.tuix-app .chat-window .icon-button,.tuix-app .chat-window footer .text-button{min-height:44px}.tuix-app .chat-window .icon-button{width:44px}}
+@media(any-pointer:coarse){.tuix-app{--ctl:44px}.tuix-app button.pin:after{content:"";position:absolute;inset:-8px;border-radius:50%}.tuix-app .chat-window .thread-actions button,.tuix-app .thread-actions button.done-action,.tuix-app .chat-window .verification-actions button,.tuix-app .chat-window .icon-button,.tuix-app .chat-window footer .text-button{min-height:44px}.tuix-app .chat-window .icon-button{width:44px}}
 
 /* Around the launcher: a small dot says conversations exist on this page (peach when one is waiting for you), another that updates wait. */
 .tuix-app .attention-dot{position:fixed;bottom:calc(50px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));right:14px;width:12px;height:12px;border-radius:50%;border:2px solid var(--tx-muted);background:var(--tx-surface);pointer-events:none}

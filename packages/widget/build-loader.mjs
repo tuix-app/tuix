@@ -28,9 +28,12 @@ for (const file of await readdir('dist')) {
 // Review fixes of 2026-11-24 (two-tone focus rings, 44px targets on touch, the conversation's own
 // labels in both languages) took the boundary to 64 KiB (65,536 bytes); the core was 64,2xx bytes
 // and the old 63 KiB limit left under 300 bytes. Revisit when the next feature needs room.
+// The dependency update of 2026-12-16 took the core from 65,484 bytes for the same
+// source: Phoenix 1.8.19 and Vite 8.4.4 (Rolldown 1.5.0) emit about 120 bytes more (65,602), past
+// 64 KiB. Boundary 65 KiB. Preact 11 would add about 180 more (and needs a port: no px suffix).
 // The verify prompt's card loads only for a reporter with a fix to check, so it has
 // its own budget instead of taking from the core every visitor downloads.
-if (coreBytes >= 64 * 1024 || screenshotBytes >= 25 * 1024 || promptBytes >= 4 * 1024) throw new Error(`Widget budget exceeded: core=${coreBytes}, screenshot=${screenshotBytes}, prompt=${promptBytes}`);
+if (coreBytes >= 65 * 1024 || screenshotBytes >= 25 * 1024 || promptBytes >= 4 * 1024) throw new Error(`Widget budget exceeded: core=${coreBytes}, screenshot=${screenshotBytes}, prompt=${promptBytes}`);
 const loader = await readFile('dist/tuix.js');
 const size = gzipSync(loader).length;
 if (size >= 2048) throw new Error(`Loader exceeds 2 KiB gzip: ${size}`);

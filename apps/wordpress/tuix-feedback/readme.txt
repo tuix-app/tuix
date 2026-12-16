@@ -2,7 +2,7 @@
 Contributors: inou
 Tags: feedback, review, qa, annotations, bug reporting
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.3.0
 License: GPLv2 or later

@@ -4,7 +4,7 @@ defmodule TuixPhoenix.MixProject do
   def project do
     [
       app: :tuix_phoenix,
-      version: "0.4.0",
+      version: "0.4.1",
       elixir: "~> 1.15",
       description: "Phoenix integration and Igniter installation for the tuix feedback widget",
       deps: deps(),
@@ -29,7 +29,7 @@ defmodule TuixPhoenix.MixProject do
       {:phoenix_live_view, "~> 1.0"},
       {:plug, "~> 1.15"},
       {:jason, "~> 1.4"},
-      {:igniter, "~> 0.8", optional: true}
+      {:igniter, "~> 0.8 or ~> 0.9", optional: true}
     ]
   end
 end

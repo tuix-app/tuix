@@ -1,5 +1,10 @@
 # Widget changelog
 
+## 0.4.5
+
+- **Dependency update.** Bundles the Phoenix client 1.8.19 (was 1.8.17) and Preact 10.29.8; built with Vite 8.4.4. No change in behaviour.
+- The core bundle is 65,602 bytes gzipped; the budget is now 65 KiB, as the newer build tools emit about 120 bytes more for the same source.
+
 ## 0.4.4
 
 - **Launcher labels fade after three seconds.** The label of a dot under the pointer or with focus stays. Moving away and back shows them again.

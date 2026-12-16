@@ -8,6 +8,6 @@
     "test:browser": "node test/browser.mjs"
   },
   "devDependencies": {
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.3.0"
   }
 }

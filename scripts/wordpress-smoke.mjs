@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 
 const WP_PORT = 8089, DB_PORT = 3307, API_PORT = 4390;
 // Keep in step with "Tested up to" in apps/wordpress/tuix-feedback/readme.txt and scripts/wordpress-plugin-check.sh.
-const wordpressImage = process.env.WORDPRESS_IMAGE || 'wordpress:7.1-php8.3-apache';
+const wordpressImage = process.env.WORDPRESS_IMAGE || 'wordpress:7.2-php8.3-apache';
 // Host networking: 127.0.0.1 avoids ::1-first resolution of localhost inside containers.
 const site = `http://localhost:${WP_PORT}`, api = `http://127.0.0.1:${API_PORT}`;
 const project = 'pk_live_wordpressSmokeProject', secret = 'wordpress-smoke-signing-key-0123456789';

@@ -6,7 +6,7 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 plugin="$root/apps/wordpress/tuix-feedback"
-image=${WORDPRESS_IMAGE:-wordpress:7.1-php8.3-apache}
+image=${WORDPRESS_IMAGE:-wordpress:7.2-php8.3-apache}
 cli_image=wordpress:cli-php8.3
 plugin_check_version=2.1.0
 name=tuix-plugin-check-$$

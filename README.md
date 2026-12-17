@@ -12,14 +12,14 @@ to do that. Tuix itself is a hosted service; its server is not here.
 | `packages/server` | [`@tuix/server`](https://www.npmjs.com/package/@tuix/server) (npm) | Server-side identity signing for Node.js and Next.js |
 | `packages/mcp` | [`@tuix/mcp`](https://www.npmjs.com/package/@tuix/mcp) (npm) | A local MCP server, so AI clients can read your Tuix reports |
 | `packages/herdr` | | A Herdr panel for your Tuix issues, which starts coding agents to fix them |
+| `packages/onrush` | [`tuix-onrush`](packages/onrush/README.md) (Cargo path dependency) | Signed feedback for Rust apps using Onrush and htmx |
 | `packages/phoenix` | [`tuix_phoenix`](https://hex.pm/packages/tuix_phoenix) (Hex) | Phoenix integration with an Igniter installer |
 | `packages/rails` | [`tuix_rails`](https://rubygems.org/gems/tuix_rails) (RubyGems) | Rails integration with a generator |
 | `apps/wordpress` | Tuix Feedback, downloaded from tuix.app | The WordPress plugin |
 | `examples/nextjs` | | A Next.js App Router example |
-| `packages/test-fixtures` | | Signing test vectors shared by the Node, Phoenix and Rails tests |
+| `packages/test-fixtures` | | Signing test vectors shared by the Node, Onrush, Phoenix and Rails tests |
 
-Each directory has a README with installation steps. Tuix → Project settings → Install
-tuix shows them with your project's values filled in.
+Each package README has installation steps. Find your project keys in Tuix project settings.
 
 ## Licenses
 
@@ -33,9 +33,9 @@ in `packages/widget/THIRD_PARTY_NOTICES.md`.
 
 ## Development
 
-You need Node.js 22.12 or newer. The Phoenix package also needs Elixir 1.15 or newer, the
-Rails gem Ruby 3.2 or newer, and the WordPress checks Docker. `mise install` sets up the
-versions CI uses.
+You need Node.js 22.12 or newer. The Onrush plugin needs Rust 1.95 or newer,
+the Phoenix package Elixir 1.15 or newer, the Rails gem Ruby 3.2 or newer,
+and the WordPress checks Docker. Install Rust separately for the Onrush checks.
 
 ```sh
 npm ci
@@ -44,7 +44,7 @@ npm test
 npm run build
 ```
 
-`.github/workflows/ci.yml` runs these and the Phoenix, Rails and WordPress checks; each
+`.github/workflows/ci.yml` runs these and the Onrush, Phoenix, Rails and WordPress checks; each
 package README describes its own. Releases run from the `publish-*.yml` workflows: each
 is started by hand with the exact version, and builds and tests before it publishes.
 npm and RubyGems releases use trusted publishing, so no long-lived token is stored here.

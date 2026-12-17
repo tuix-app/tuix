@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { markPath } from '../src/mark-path';
 import source from '../src/loader.js?raw';
 import { afterEach, expect, it, vi } from 'vitest';
 const scope = window as Window & { tuix?: { (command: string, value?: unknown): void; q?: unknown[] } };
@@ -32,6 +33,8 @@ it('separates bootstrap comment activation from settings-only activation', () =>
   vi.spyOn(performance, 'now').mockReturnValue(250);
   window.eval(source);
   scope.tuix!('init', { project: 'fixture' }); scope.tuix!('identify', { id: 'alice' });
+  expect(root.querySelector('#tuix-launcher path')?.getAttribute('d')).toBe(markPath);
+  expect(root.querySelector('#tuix-launcher animate')).toBeNull();
   root.querySelector<HTMLButtonElement>('button')!.click();
   expect(scope.tuix!.q![scope.tuix!.q!.length - 1]).toEqual(['comment', undefined, 250]);
   root.querySelector<HTMLButtonElement>('button[aria-label="Feedback settings"]')!.click();

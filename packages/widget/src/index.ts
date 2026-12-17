@@ -1,3 +1,4 @@
+import { launcherMark } from './launcher-mark';
 import { tokenCss, crisp } from './tokens';
 import type { Config, Identity, Core, Summary } from './types';
 import { linkedIssue } from './deeplink';
@@ -110,15 +111,24 @@ function mountLauncher() {
   if (!config || !identity || host || typeof document === 'undefined' || (window as Window & { Shopify?: { designMode?: boolean } }).Shopify?.designMode) return;
   try {
     host = document.createElement('tuix-widget');
-    host.style.cssText = 'all:initial!important;position:fixed!important;inset:0!important;z-index:2147483646!important;pointer-events:none!important;';
+    host.style.cssText = 'all:initial!important;color-scheme:inherit!important;position:fixed!important;inset:0!important;z-index:2147483646!important;pointer-events:none!important;';
     root = host.attachShadow({ mode: 'closed' }); isolateKeys(root); presses = isolatePresses(root);
     const style = document.createElement('style'); if (config.nonce) style.nonce = config.nonce;
-    style.textContent = ':host{all:initial}:host::backdrop{display:none!important}[hidden]{display:none!important}' + tokenCss + "#tuix-launcher{all:initial;" + crisp + ";box-sizing:border-box;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));width:44px;height:44px;border-radius:50%;background:var(--tx-surface);color:var(--tx-ink);border:1px solid var(--tx-line-control);cursor:pointer;pointer-events:auto;display:grid;place-items:center;font:600 13px/20px var(--tx-font);letter-spacing:0;transition:background-color .16s var(--tx-ease),border-color .16s var(--tx-ease),color .16s var(--tx-ease)}#tuix-launcher:hover,#tuix-launcher:focus-visible,#tuix-launcher[data-waiting],#tuix-launcher[aria-expanded=true],#tuix-launcher[data-mode=comment]{background:var(--tx-peach);border-color:var(--tx-peach);color:var(--tx-on-peach)}#tuix-launcher:focus-visible{outline:2px solid var(--tx-focus);outline-offset:3px;box-shadow:0 0 0 7px var(--tx-surface)}#tuix-launcher:disabled{cursor:wait}#tuix-launcher[aria-expanded=true],#tuix-launcher[data-mode=comment]{box-shadow:0 0 0 3px var(--tx-pin-ring),0 0 0 5px var(--tx-peach)}@media(prefers-reduced-motion:reduce){#tuix-launcher{transition:none}}";
+    style.textContent = ':host{all:initial}:host::backdrop{display:none!important}[hidden]{display:none!important}' + tokenCss + `
+      #tuix-launcher{all:initial;color-scheme:inherit;${crisp};box-sizing:border-box;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));width:48px;height:48px;border-radius:12px;cursor:pointer;pointer-events:auto;display:grid;place-items:center}
+      #tuix-launcher:focus-visible{outline:2px solid var(--tx-focus);outline-offset:3px;box-shadow:0 0 0 7px var(--tx-surface)}
+      #tuix-launcher:disabled{cursor:wait}
+      #tuix-launcher[aria-expanded=true],#tuix-launcher[data-mode=comment]{box-shadow:0 0 0 2px var(--tx-pin-ring),0 0 0 4px var(--tx-peach)}
+      @media(prefers-reduced-motion:no-preference){
+        #tuix-launcher svg{transition:translate .16s var(--tx-ease)}
+        #tuix-launcher:hover svg{translate:0 -2px}
+        #tuix-launcher:disabled circle{animation:tuix-snore 4.2s ease-in-out infinite}
+        @keyframes tuix-snore{8%{translate:0}37%,53%{translate:0 -13px}60%{translate:0}64%{translate:0 -2.5px}68%{translate:0}}
+      }`;
     launcher = document.createElement('button'); launcher.id = 'tuix-launcher'; launcher.type = 'button'; launcher.setAttribute('aria-label', 'Open tuix feedback');
     launcher.style[config.position === 'bottom-left' ? 'left' : 'right'] = '16px';
     launcher.hidden = config.launcher === false;
-    // The product wordmark, not a conversation icon: tuix marks elements, it is not a chat.
-    launcher.textContent = 'tuix.';
+    launcher.append(launcherMark());
     launcher.onclick = () => { if (opened) tuix.close(); else void commands.open(undefined, 'comment'); };
     root.append(style, launcher); (document.body ?? document.documentElement).append(host); layer = keepOnTop(host, root);
     settings = mountSettings(root, launcher, config, () => void tuix.open(), () => {

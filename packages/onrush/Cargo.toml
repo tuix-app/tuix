@@ -1,0 +1,26 @@
+[package]
+name = "tuix-onrush"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Server-signed Tuix feedback for Onrush web applications"
+license = "MIT"
+repository = "https://github.com/tuix-app/tuix"
+include = ["src/**", "README.md", "LICENSE"]
+
+[dependencies]
+hmac = "0.13"
+hex = "0.4"
+onrush = "0.63.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+url = "2"
+
+[dev-dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }
+
+[profile.dev]
+debug = 0

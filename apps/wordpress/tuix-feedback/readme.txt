@@ -58,7 +58,7 @@ You need a Tuix project and a Tuix admin account. Tuix → Project settings → 
    * Environment: production for the live site, uat for staging, local for a site on localhost
 4. **Choose who sees it.** Administrators and Editors by default. Only roles that work in wp-admin are offered; subscribers and customers can never comment. Optionally also show it in wp-admin. Save.
 5. **Check the connection.** Click Check connection. It signs in to Tuix from your server exactly as the widget would and should say "Connected".
-6. **Try it.** Open your site while signed in, click tuix. in the bottom corner, click any element and leave a comment. It appears in your Tuix project.
+6. **Try it.** Open your site while signed in, click the Tuix button in the bottom corner, click any element and leave a comment. It appears in your Tuix project.
 
 = Keeping keys out of the database (recommended) =
 
@@ -74,7 +74,7 @@ Instead of entering values on the settings screen, add them to wp-config.php abo
 * **"Tuix refused this site"**: the site's address is missing from Allowed origins, or the project key belongs to another project. A site on localhost needs the Allowed origin `local` and the environment `local`.
 * **"Tuix rejected the signature"**: the signing key does not match the project. Reveal it again in Tuix and paste it without spaces.
 * **"Could not reach Tuix"**: check the Tuix address, and that your server may make outgoing HTTPS requests to it.
-* **No tuix. button on the site**: sign in with one of the selected roles and make sure Check connection says Connected. If a caching plugin serves cached pages to signed-in users, exclude signed-in users from the cache.
+* **No Tuix button on the site**: sign in with one of the selected roles and make sure Check connection says Connected. If a caching plugin serves cached pages to signed-in users, exclude signed-in users from the cache.
 * Keep "Require HMAC-signed commenter identity" on in Tuix. The plugin signs every identity on your server.
 
 == Frequently Asked Questions ==

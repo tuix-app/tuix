@@ -254,9 +254,61 @@ it('hides the launcher label while a panel is open and speaks Polish and the lef
   const tag = root.querySelector<HTMLElement>('.tuix-launcher-label')!;
   expect(tag.textContent).toBe('Zostaw komentarz');
   expect(root.querySelector('style')!.textContent).toContain('.tuix-launcher-label{all:initial;');
-  expect(root.querySelector('style')!.textContent).toContain('left:66px');
+  expect(root.querySelector('style')!.textContent).toContain('left:70px');
   launcher.dispatchEvent(new MouseEvent('mouseenter')); expect(tag.hasAttribute('data-quiet')).toBe(false);
   settings.active(true); expect(tag.hasAttribute('data-quiet')).toBe(true);
   settings.active(false); expect(tag.hasAttribute('data-quiet')).toBe(false);
   settings.destroy(); expect(root.querySelector('.tuix-launcher-label')).toBeNull();
+});
+
+it('lifts the dot and pops the number once, defers behind menus and cancels when cleared', async () => {
+  vi.useFakeTimers();
+  const { launcher, settings, capsule } = mounted('notifications');
+  const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  launcher.append(dot);
+  const cancel = vi.fn(), animate = vi.fn(() => ({ cancel }));
+  Object.assign(dot, { animate });
+  Object.assign(capsule, { animate });
+  const count = capsule.querySelector('b')!;
+  const stopPop = vi.fn(), pop = vi.fn(() => ({ cancel: stopPop }));
+  Object.assign(count, { animate: pop });
+  vi.spyOn(launcher, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 0, 48, 48));
+  vi.spyOn(dot, 'getBoundingClientRect').mockReturnValue(new DOMRect(125, 14, 10, 10));
+  vi.spyOn(count, 'getBoundingClientRect').mockReturnValue(new DOMRect(60, 12, 24, 24));
+  const summary = (waiting: number) => settings.summary({ waiting, to_verify: 0, assigned_active: 0 });
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  try {
+    summary(0);
+    settings.open();
+    summary(2);
+    expect(animate).not.toHaveBeenCalled();
+    settings.close();
+    expect(capsule.hidden).toBe(true);
+    await vi.advanceTimersByTimeAsync(500);
+    expect(animate).toHaveBeenCalledTimes(2); // dot and badge
+    expect(pop).toHaveBeenCalledWith(
+      { scale: ['0', '1.24', '.94', '1'] },
+      expect.objectContaining({ delay: 1060, fill: 'backwards' })
+    );
+    summary(2);
+    expect(animate).toHaveBeenCalledTimes(2);
+    expect(pop).toHaveBeenCalledTimes(1);
+    expect(cancel).not.toHaveBeenCalled();
+    summary(1);
+    expect(cancel).toHaveBeenCalled();
+    expect(animate).toHaveBeenCalledTimes(2);
+    summary(3);
+    expect(animate).toHaveBeenCalledTimes(4);
+    cancel.mockClear();
+    stopPop.mockClear();
+    summary(0);
+    expect(cancel).toHaveBeenCalled();
+    expect(stopPop).toHaveBeenCalled();
+    expect(capsule.hidden).toBe(true);
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    summary(4);
+    expect(capsule.hidden).toBe(false);
+    expect(animate).toHaveBeenCalledTimes(4);
+    expect(pop).toHaveBeenCalledTimes(2);
+  } finally { vi.unstubAllGlobals(); }
 });

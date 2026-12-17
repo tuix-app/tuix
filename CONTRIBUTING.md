@@ -11,7 +11,7 @@ repository, so a commit made only here is lost at the next one.
 ## Issues are welcome
 
 Open an issue for a bug, a question or an idea about any of the packages here: the widget,
-the React, Node, Phoenix and Rails integrations, or the WordPress plugin. Say which package
+the React, Node, Onrush, Phoenix and Rails integrations, or the WordPress plugin. Say which package
 and version you use, what you did, what you expected and what happened. Leave out
 project keys, signing keys and personal data.
 

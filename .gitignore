@@ -12,3 +12,5 @@ output/
 .playwright-cli/
 test-results/
 playwright-report/
+
+/packages/onrush/target/

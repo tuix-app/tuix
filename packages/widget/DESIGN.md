@@ -56,15 +56,9 @@ rounded:
   circle: "50%"
 components:
   launcher:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    borderColor: "{colors.line-control}"
-    rounded: "{rounded.circle}"
-    width: "44px"
-    height: "44px"
-  launcher-raised:
-    backgroundColor: "{colors.peach}"
-    textColor: "{colors.on-peach}"
+    backgroundColor: "transparent"
+    width: "48px"
+    height: "48px"
   menu-dot:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -112,7 +106,7 @@ The widget is a guest on someone else's page, so it speaks softly. Conversations
 **Key Characteristics:**
 
 - One family, Karla (the variable font, so weight 450 is real), loaded only when the panel first opens. Message and body text is full `ink`; `muted` is for timestamps and meta only. Nothing is smaller than 13px (message and event times are 12px), sizes and line boxes are whole pixels, and text is never dimmed with `opacity`.
-- Light and dark themes that follow the visitor's own setting, never the host page. Text is at least 4.5:1 in both.
+- Panels follow the visitor’s own setting. The launcher mark follows the host page’s CSS color scheme. Text is at least 4.5:1 in both.
 - One primary button per view: Send, or Works for a reporter with a fix to check, or Reopen on a closed conversation.
 - Visible focus rings, English and Polish copy, inspectable attachments.
 
@@ -121,7 +115,7 @@ The widget is a guest on someone else's page, so it speaks softly. Conversations
 All colors are `--tx-*` custom properties from `src/tokens.ts`, declared on the shadow root's top-level children so host-page variables never leak in. Light values are in the frontmatter; `dark-` values apply under `prefers-color-scheme: dark`.
 
 - **Grounds:** `surface` for the panel, window, card and flyout; `bg` behind code and attachments; `raised` for the hover state of a row and the notice; `pick` (a solid tint) for a selected suggestion or pressed segment.
-- **Ink:** `ink` for all reading text, `muted` for times and meta. `line` is the one hairline around the chat and between regions (1px on 1x screens, 0.5px where the screen has two or more device pixels per CSS pixel); messages have no border. `line-control` (at least 3:1; the colour is unchanged, only the width is the hairline) outlines fields, selects and secondary buttons, and, at 1px, the resting launcher.
+- **Ink:** `ink` for all reading text, `muted` for times and meta. `line` is the one hairline around the chat and between regions (1px on 1x screens, 0.5px where the screen has two or more device pixels per CSS pixel); messages have no border. `line-control` (at least 3:1; the colour is unchanged, only the width is the hairline) outlines fields, selects and secondary buttons.
 - **Peach:** the viewer's turn (the dot, the turn line's dot, the launcher's waiting count), the primary button, and the comment-mode selection frame (the one transient exception, so it shows on any page). Text on peach is `on-peach`.
 - **Gone:** gold, aqua, lavender status fills, `peach-text`. Links and text buttons are ink and underlined; the email switch is ink when on.
 - **Compatibility:** `theme.accent` in `init` and stored project accents are accepted and ignored.
@@ -134,7 +128,7 @@ The core registers self-hosted Karla (Latin and Latin Extended, variable 200–8
 
 The launcher sits 16px from the configured lower corner. The panel runs on that side from the top to 72px above the bottom, 360px wide (full width at 480px and below), with an 18px rounded lower corner.
 
-**Launcher.** It rests as a solid `surface` circle with a 1px `line-control` circle (kept at 1px, not the hairline: it sits on any host page) and ink wordmark (3:1 against light and dark pages, no opacity), and comes up peach on hover, focus, while a panel is open, and while something waits for the viewer. Hovering or focusing it raises two 36px menu dots (Reports, Settings). Each dot and the launcher get a small label on the inner side while the dots show: `surface` pill, hairline border, 13px 600 text. Labels fade in with the dots and out after three seconds (a hovered or focused dot keeps its own), take no pointer events, and hide while the flyout or a panel is open and on touch. The **waiting count** is one pill beside the launcher: "Your turn" and a peach count, the conversations waiting for the viewer (their turn, fixes to check included). It opens Reports on Your turn. Servers that send `waiting` set it; older ones send `to_verify` and `assigned_active`, which are added.
+**Launcher.** The A1 mark sits on a transparent 48px button. A contrasting outline follows the silhouette and peach dot so they stay visible over the host page. The mark lifts 2px on hover. A peach ring indicates comment mode or an open panel. Hovering or focusing it raises two 36px menu dots (Reports, Settings). Each dot and the launcher get a small label on the inner side while the dots show: `surface` pill, hairline border, 13px 600 text. Labels fade in with the dots and out after three seconds (a hovered or focused dot keeps its own), take no pointer events, and hide while the flyout or a panel is open and on touch. The **waiting count** is one pill beside the launcher: "Your turn" and a peach count, the conversations waiting for the viewer (their turn, fixes to check included). It opens Reports on Your turn. Servers that send `waiting` set it; older ones send `to_verify` and `assigned_active`, which are added.
 
 **Reports.** Pages and Show (Your turn, Open, All), both segmented, at the top. A row is a hairline-separated line: a peach dot when it is your turn, the urgent mark, `#n`, the title, and a quiet word (Fix ready, Fixed, Closed) on the right; under it one line of the newest message. Settings keep Page markers, Developer options (local only) and Notifications.
 
@@ -156,7 +150,7 @@ Only things that float have a shadow, and it is soft: the panel, the chat window
 
 ## Motion
 
-Nothing moves at rest and there are no keyframe animations: menu dots fade over 0.2s with 8px of travel, and colour transitions run 0.16–0.2s. Transforms are only used during those transitions and end at `none`, so text is never blurred by a transform at rest. Reduced motion removes the transitions.
+The mark stays still at rest. The peach dot rises and settles on a 4.2s loop only while the launcher waits for a requested download. Background loading stays quiet. When the waiting count increases, the dot rises once and moves into the number. The label appears around it. The number pops into view just after the dot lands, and a fresh dot settles into the mark. An unread reply can trigger the same motion when there is no waiting count. A refresh with the same count stays still. Menu dots fade over 0.2s with 8px of travel. Reduced motion keeps the mark and dot still.
 
 ## Do's and Don'ts
 

@@ -1,3 +1,4 @@
+import { revealNotification } from './notification';
 import { readPreferences, savePreferences, preferenceEvent, type OpenFilter } from './preferences';
 import { readMarkers, saveMarkers, type MarkerStyle } from './markers';
 import { translations } from './i18n';
@@ -26,10 +27,10 @@ export function mountSettings(root: ShadowRoot, launcher: HTMLButtonElement, con
   const other = left ? 'right' : 'left';
   // The launcher opens a small menu on hover or focus: two dots rise out of it, Reports
   // nearest and Settings above. Only an explicit click opens the settings flyout.
-  style.textContent = tokenCss + `.tuix-menu-dot{all:initial;${crisp};box-sizing:border-box;position:fixed;${side}:20px;width:36px;height:36px;border-radius:50%;background:var(--tx-surface);color:var(--tx-ink);border:1px solid var(--tx-line-control);display:grid;place-items:center;cursor:pointer;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(var(--from));transition:opacity .2s var(--tx-ease) var(--out,0s),transform .18s var(--tx-ease) var(--out,0s),visibility 0s linear calc(.18s + var(--out,0s)),border-color .2s;z-index:11}.tuix-menu-dot svg{width:18px;height:18px;display:block}.tuix-reports-button{bottom:calc(68px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));--from:8px;--out:.04s}.tuix-settings-button{bottom:calc(112px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));--from:8px;--in:.05s}.tuix-menu-dot.revealed,.tuix-menu-dot[aria-expanded=true]{pointer-events:auto;opacity:1;visibility:visible;transform:none;transition-delay:var(--in,0s),var(--in,0s),0s,0s,0s}.tuix-menu-dot:hover,.tuix-menu-dot[aria-expanded=true]{border-color:var(--tx-ink)}.tuix-menu-dot:focus-visible,.tuix-settings :focus-visible{outline:2px solid var(--tx-focus);outline-offset:3px}.tuix-menu-dot:focus-visible,.tuix-summary button:focus-visible{box-shadow:0 0 0 6px var(--tx-surface)}.tuix-menu-dot:after{white-space:nowrap;padding:6px 8px;border-radius:8px;background:var(--tx-surface);color:var(--tx-ink);border:var(--tx-hairline) solid var(--tx-line);font:600 13px/20px var(--tx-font);opacity:0;transition:opacity .2s var(--tx-ease);pointer-events:none}.tuix-menu-dot:after{content:attr(data-label);position:absolute;${other === 'left' ? 'right' : 'left'}:calc(100% + 10px);top:0;bottom:0;height:fit-content;margin:auto 0}.tuix-launcher-label{all:initial;${crisp};box-sizing:border-box;position:fixed;${side}:66px;bottom:calc(21px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));white-space:nowrap;padding:6px 8px;border-radius:8px;background:var(--tx-surface);color:var(--tx-ink);border:var(--tx-hairline) solid var(--tx-line);font:600 13px/20px var(--tx-font);opacity:0;transition:opacity .2s var(--tx-ease);pointer-events:none;z-index:11}.tuix-menu-dot.revealed:after,.tuix-launcher-label.revealed{opacity:1;animation:tuix-l .2s 3s forwards}@keyframes tuix-l{to{opacity:0}}.tuix-menu-dot:is(:hover,:focus-visible):after{animation:none}.tuix-menu-dot[data-quiet]:after,.tuix-launcher-label[data-quiet]{opacity:0}.tuix-settings{box-sizing:border-box;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));${side}:72px;width:min(280px,calc(100vw - 88px));padding:20px;background:var(--tx-surface);color:var(--tx-ink);border:var(--tx-hairline) solid var(--tx-line);border-radius:16px;box-shadow:var(--tx-shadow);pointer-events:auto;font:450 13px/20px var(--tx-font);z-index:10;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--tx-line) transparent;}.tuix-settings[hidden]{display:none}.tuix-settings{--ctl:36px}@media(any-pointer:coarse){.tuix-settings{--ctl:44px}}.tuix-settings button,.tuix-settings select{font:inherit;font-weight:600;color:inherit;cursor:pointer;min-height:var(--ctl);padding:7px 12px;border:var(--tx-hairline) solid var(--tx-line-control);border-radius:8px;background:transparent;color-scheme:var(--tx-scheme)}.tuix-settings select{background:var(--tx-bg)}.tuix-settings button[aria-pressed=true]{background:var(--tx-pick);border-color:var(--tx-ink);color:var(--tx-ink)}.tuix-settings fieldset{border:0;padding:0;margin:0 0 20px;min-width:0;display:flex;flex-wrap:wrap;gap:8px}.tuix-settings legend{padding:0;margin-bottom:8px;font-weight:600;color:var(--tx-muted)}.tuix-settings label{display:block;margin:0 0 20px}.tuix-settings select{display:block;width:100%;margin-top:8px;appearance:none;background-image:var(--tx-chevron);background-repeat:no-repeat;background-size:10px 6px;background-position:right 12px center;padding-right:32px}.tuix-settings .tuix-setting-group{font-weight:600;color:var(--tx-muted)}.tuix-settings .tuix-setting-group select{color:var(--tx-ink)}.tuix-settings-updates{display:block;margin:0;padding-top:20px;border-top:var(--tx-hairline) solid var(--tx-line)}.tuix-settings-updates:empty{display:none}@media(prefers-reduced-motion:reduce){.tuix-menu-dot,.tuix-menu-dot:after,.tuix-launcher-label{transition:none}}@media(pointer:coarse){.tuix-summary button{min-height:44px}}@media(hover:none) and (pointer:coarse){.tuix-menu-dot{width:44px;height:44px;bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));transform:translateX(calc(${left ? -1 : 1} * var(--from)))}.tuix-reports-button{${side}:68px}.tuix-settings-button{${side}:120px}.tuix-menu-dot:after,.tuix-launcher-label{display:none}.tuix-settings{bottom:calc(72px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));${side}:16px;width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 88px)}}`;
+  style.textContent = tokenCss + `.tuix-menu-dot{all:initial;${crisp};box-sizing:border-box;position:fixed;${side}:22px;width:36px;height:36px;border-radius:50%;background:var(--tx-surface);color:var(--tx-ink);border:1px solid var(--tx-line-control);display:grid;place-items:center;cursor:pointer;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(var(--from));transition:opacity .2s var(--tx-ease) var(--out,0s),transform .18s var(--tx-ease) var(--out,0s),visibility 0s linear calc(.18s + var(--out,0s)),border-color .2s;z-index:11}.tuix-menu-dot svg{width:18px;height:18px;display:block}.tuix-reports-button{bottom:calc(68px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));--from:8px;--out:.04s}.tuix-settings-button{bottom:calc(112px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));--from:8px;--in:.05s}.tuix-menu-dot.revealed,.tuix-menu-dot[aria-expanded=true]{pointer-events:auto;opacity:1;visibility:visible;transform:none;transition-delay:var(--in,0s),var(--in,0s),0s,0s,0s}.tuix-menu-dot:hover,.tuix-menu-dot[aria-expanded=true]{border-color:var(--tx-ink)}.tuix-menu-dot:focus-visible,.tuix-settings :focus-visible{outline:2px solid var(--tx-focus);outline-offset:3px}.tuix-menu-dot:focus-visible,.tuix-summary button:focus-visible{box-shadow:0 0 0 6px var(--tx-surface)}.tuix-menu-dot:after{white-space:nowrap;padding:6px 8px;border-radius:8px;background:var(--tx-surface);color:var(--tx-ink);border:var(--tx-hairline) solid var(--tx-line);font:600 13px/20px var(--tx-font);opacity:0;transition:opacity .2s var(--tx-ease);pointer-events:none}.tuix-menu-dot:after{content:attr(data-label);position:absolute;${other === 'left' ? 'right' : 'left'}:calc(100% + 10px);top:0;bottom:0;height:fit-content;margin:auto 0}.tuix-launcher-label{all:initial;${crisp};box-sizing:border-box;position:fixed;${side}:70px;bottom:calc(23px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));white-space:nowrap;padding:6px 8px;border-radius:8px;background:var(--tx-surface);color:var(--tx-ink);border:var(--tx-hairline) solid var(--tx-line);font:600 13px/20px var(--tx-font);opacity:0;transition:opacity .2s var(--tx-ease);pointer-events:none;z-index:11}.tuix-menu-dot.revealed:after,.tuix-launcher-label.revealed{opacity:1;animation:tuix-l .2s 3s forwards}@keyframes tuix-l{to{opacity:0}}.tuix-menu-dot:is(:hover,:focus-visible):after{animation:none}.tuix-menu-dot[data-quiet]:after,.tuix-launcher-label[data-quiet]{opacity:0}.tuix-settings{box-sizing:border-box;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));${side}:72px;width:min(280px,calc(100vw - 88px));padding:20px;background:var(--tx-surface);color:var(--tx-ink);border:var(--tx-hairline) solid var(--tx-line);border-radius:16px;box-shadow:var(--tx-shadow);pointer-events:auto;font:450 13px/20px var(--tx-font);z-index:10;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--tx-line) transparent;}.tuix-settings[hidden]{display:none}.tuix-settings{--ctl:36px}@media(any-pointer:coarse){.tuix-settings{--ctl:44px}}.tuix-settings button,.tuix-settings select{font:inherit;font-weight:600;color:inherit;cursor:pointer;min-height:var(--ctl);padding:7px 12px;border:var(--tx-hairline) solid var(--tx-line-control);border-radius:8px;background:transparent;color-scheme:var(--tx-scheme)}.tuix-settings select{background:var(--tx-bg)}.tuix-settings button[aria-pressed=true]{background:var(--tx-pick);border-color:var(--tx-ink);color:var(--tx-ink)}.tuix-settings fieldset{border:0;padding:0;margin:0 0 20px;min-width:0;display:flex;flex-wrap:wrap;gap:8px}.tuix-settings legend{padding:0;margin-bottom:8px;font-weight:600;color:var(--tx-muted)}.tuix-settings label{display:block;margin:0 0 20px}.tuix-settings select{display:block;width:100%;margin-top:8px;appearance:none;background-image:var(--tx-chevron);background-repeat:no-repeat;background-size:10px 6px;background-position:right 12px center;padding-right:32px}.tuix-settings .tuix-setting-group{font-weight:600;color:var(--tx-muted)}.tuix-settings .tuix-setting-group select{color:var(--tx-ink)}.tuix-settings-updates{display:block;margin:0;padding-top:20px;border-top:var(--tx-hairline) solid var(--tx-line)}.tuix-settings-updates:empty{display:none}@media(prefers-reduced-motion:reduce){.tuix-menu-dot,.tuix-menu-dot:after,.tuix-launcher-label{transition:none}}@media(pointer:coarse){.tuix-summary button{min-height:44px}}@media(hover:none) and (pointer:coarse){.tuix-menu-dot{width:44px;height:44px;bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));transform:translateX(calc(${left ? -1 : 1} * var(--from)))}.tuix-reports-button{${side}:68px}.tuix-settings-button{${side}:120px}.tuix-menu-dot:after,.tuix-launcher-label{display:none}.tuix-settings{bottom:calc(72px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));${side}:16px;width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 88px)}}`;
   const button = document.createElement('button'), panel = document.createElement('section'), browse = document.createElement('button');
   const slot = document.createElement('div'), tag = document.createElement('span'), capsule = document.createElement('div');
-  // One capsule beside the launcher: aqua "To verify", peach "Open", each opening Reports filtered to the caller.
+  // The count opens the reports waiting for the viewer.
   style.textContent += `.tuix-summary{box-sizing:border-box;position:fixed;${side}:68px;bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));display:flex;align-items:center;padding:0;background:var(--tx-surface);border:1px solid var(--tx-line-control);border-radius:999px;pointer-events:auto;z-index:9;font:600 13px/20px var(--tx-font);}.tuix-summary button{all:initial;${crisp};box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 6px 0 14px;border-radius:999px;cursor:pointer;font:inherit;color:var(--tx-ink);white-space:nowrap}.tuix-summary button:hover{background:var(--tx-raised)}.tuix-summary button:focus-visible{outline:2px solid var(--tx-focus);outline-offset:2px}.tuix-summary b{box-sizing:border-box;min-width:24px;height:24px;padding:0 8px;border-radius:999px;display:inline-grid;place-items:center;font-size:13px;line-height:24px;background:var(--tx-peach);color:var(--tx-on-peach)}`;
   style.textContent += `
     .tuix-settings input[role=switch]{appearance:none;box-sizing:border-box;position:relative;display:inline-block;cursor:pointer;width:34px;height:20px;vertical-align:middle;margin:0 8px 0 0;border:1px solid var(--tx-line-control);border-radius:12px;background:var(--tx-bg)}
@@ -57,12 +58,13 @@ export function mountSettings(root: ShadowRoot, launcher: HTMLButtonElement, con
   button.setAttribute('aria-controls', panel.id); button.setAttribute('aria-expanded', 'false');
   slot.className = 'tuix-settings-updates';
   capsule.className = 'tuix-summary'; capsule.hidden = true; capsule.setAttribute('role', 'group'); capsule.setAttribute('aria-label', t.summaryLabel);
-  let waiting = 0;
+  let waiting = 0, pendingNotice = false;
+  let cancelNotice: (() => void) | undefined;
   // One number: the conversations waiting for the viewer (their turn, fixes to check included). It opens Reports on Your turn.
-  { const segment = document.createElement('button'), count = document.createElement('b');
-    segment.type = 'button'; segment.dataset.summary = 'turn'; segment.append(t.summaryTurn, count);
-    segment.onclick = () => onFilter?.({ scope: 'all', show: 'turn' });
-    capsule.append(segment); }
+  const segment = document.createElement('button'), count = document.createElement('b');
+  segment.type = 'button'; segment.dataset.summary = 'turn'; segment.append(t.summaryTurn, count);
+  segment.onclick = () => onFilter?.({ scope: 'all', show: 'turn' });
+  capsule.append(segment);
   let timer: ReturnType<typeof setTimeout> | undefined;
   // Touch has no hover: there the control stays visible while feedback is open.
   let touchActive = false, feedbackActive = false;
@@ -70,6 +72,12 @@ export function mountSettings(root: ShadowRoot, launcher: HTMLButtonElement, con
   /** The capsule steps aside while the menu dots, the flyout or a feedback panel are showing. */
   function sync() {
     capsule.hidden = !(waiting > 0) || button.classList.contains('revealed') || !panel.hidden || feedbackActive;
+    if (capsule.hidden) {
+      cancelNotice?.();
+    } else if (pendingNotice) {
+      pendingNotice = false;
+      cancelNotice = revealNotification(launcher, capsule, count);
+    }
     listen(button.classList.contains('revealed') || !panel.hidden);
     // Labels yield to the flyout and to an open panel or marking mode, where a click no longer starts one.
     for (const item of [browse, button, tag]) item.toggleAttribute('data-quiet', !panel.hidden || feedbackActive);
@@ -171,27 +179,33 @@ export function mountSettings(root: ShadowRoot, launcher: HTMLButtonElement, con
     if (environment) environment.value = p.environment;
   };
   window.addEventListener(preferenceEvent, refresh);
-  return { slot, open: () => { draw(); visible(true); }, close: () => { visible(false); leave(); },
+  return {
+    slot, open: () => { draw(); visible(true); }, close: () => { visible(false); leave(); },
     active: (value: boolean) => { feedbackActive = value; touchActive = value && touch(); reveal(touchActive || button.classList.contains('revealed')); if (!value) leave(); },
     /** Counts from `/me/summary`: `waiting` (older servers: their two counts added, which never overlap); zero hides the capsule and lets the launcher rest. */
     summary: (value: Summary) => {
       const whole = (number: unknown) => Math.max(0, Math.floor(Number(number)) || 0);
-      waiting = value?.waiting !== undefined ? whole(value.waiting) : whole(value?.to_verify) + whole(value?.assigned_active);
-      const segment = capsule.querySelector('button')!;
-      segment.lastChild!.textContent = String(waiting);
+      const next = value?.waiting !== undefined ? whole(value.waiting) : whole(value?.to_verify) + whole(value?.assigned_active);
+      if (next !== waiting) {
+        cancelNotice?.();
+        pendingNotice = next > waiting;
+        waiting = next;
+      }
+      count.textContent = String(waiting);
       segment.setAttribute('aria-label', t.summaryTurnLabel.replace('{count}', String(waiting)));
-      // The launcher comes up while something waits for the viewer.
       if (waiting > 0) launcher.dataset.waiting = String(waiting); else delete launcher.dataset.waiting;
       sync();
     },
-        destroy: () => {
-    clearTimeout(timer);
-    listen(false);
-    window.removeEventListener(preferenceEvent, refresh);
-    for (const target of targets) {
-      target.removeEventListener('mouseenter', enter); target.removeEventListener('mouseleave', leave);
-      target.removeEventListener('focusin', enter); target.removeEventListener('focusout', leave);
+    destroy: () => {
+      cancelNotice?.();
+      clearTimeout(timer);
+      listen(false);
+      window.removeEventListener(preferenceEvent, refresh);
+      for (const target of targets) {
+        target.removeEventListener('mouseenter', enter); target.removeEventListener('mouseleave', leave);
+        target.removeEventListener('focusin', enter); target.removeEventListener('focusout', leave);
+      }
+      style.remove(); panel.remove(); button.remove(); browse.remove(); tag.remove(); capsule.remove();
     }
-    style.remove(); panel.remove(); button.remove(); browse.remove(); tag.remove(); capsule.remove();
-  } };
+  };
 }

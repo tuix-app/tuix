@@ -41,6 +41,34 @@ jobs:
           name: npm-packages
           retention-days: 14
           path: output/releases/js/
+  onrush:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: '1.95.0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt,clippy
+      - name: Check and package the Rust plugin
+        working-directory: packages/onrush
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          cargo package --locked
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci && npm run build -w @tuix/widget
+      - run: npx playwright install chromium
+      - name: Verify the widget with the htmx shipped by Onrush
+        working-directory: packages/onrush
+        run: |
+          cargo info onrush-cli@0.63.1
+          HTMX_PATH=$(echo "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/onrush-cli-0.63.1/vendor/htmx.min.js) node tests/browser.mjs
   phoenix:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

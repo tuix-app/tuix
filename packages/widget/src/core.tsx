@@ -1,3 +1,4 @@
+import { revealNotification } from './notification';
 import { PageReports, pageLink } from './page-reports';
 import { VERSION } from './version';
 import { EvidencePreview } from './evidence-preview';
@@ -642,6 +643,11 @@ export function mount(root: ShadowRoot, launcher: HTMLButtonElement, initial: Co
       }, 60000);
       return () => { stopped = true; clearInterval(interval); listSequence.current++; };
     }, [marking, open, ready, route, pageUrl, envFilter, closedToo]);
+    // A reply may be the only notification. The summary owns the motion when both arrive.
+    useManagedEffect(() => {
+      if (dot && !visible && !flyout && !launcher.dataset.waiting && initial.launcher !== false)
+        return revealNotification(launcher, root.querySelector<HTMLElement>('.reply-dot')!);
+    }, [dot], useLayoutEffect);
     // Updates on your reports: for the open sidebar, pinned markers and the settings flyout.
     useManagedEffect(() => {
       if (!listening || !ready) return;

@@ -253,9 +253,9 @@
 @media(any-pointer:coarse){.tuix-app{--ctl:44px}.tuix-app button.pin:after{content:"";position:absolute;inset:-8px;border-radius:50%}.tuix-app .chat-window .thread-actions button,.tuix-app .thread-actions button.done-action,.tuix-app .chat-window .verification-actions button,.tuix-app .chat-window .icon-button,.tuix-app .chat-window footer .text-button{min-height:44px}.tuix-app .chat-window .icon-button{width:44px}}
 
 /* Around the launcher: a small dot says conversations exist on this page (peach when one is waiting for you), another that updates wait. */
-.tuix-app .attention-dot{position:fixed;bottom:calc(50px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));right:14px;width:12px;height:12px;border-radius:50%;border:2px solid var(--tx-muted);background:var(--tx-surface);pointer-events:none}
+.tuix-app .attention-dot{position:fixed;bottom:calc(54px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));right:14px;width:12px;height:12px;border-radius:50%;border:2px solid var(--tx-muted);background:var(--tx-surface);pointer-events:none}
 .tuix-app .attention-dot[data-turn]{background:var(--tx-peach);border-color:var(--tx-pin-ring)}
-.tuix-app .attention-dot.left{right:auto;left:46px}
+.tuix-app .attention-dot.left{right:auto;left:50px}
 .tuix-app .reply-dot{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--tuix-lift,0px));width:12px;height:12px;min-height:0;padding:0;background:var(--tx-ink);border:2px solid var(--tx-pin-ring);border-radius:50%}
 .tuix-app .reply-dot.left{right:auto;left:14px}
 /* The reply dot opens settings; a finger-sized target around the small light. */

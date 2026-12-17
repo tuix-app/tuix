@@ -1,0 +1,8 @@
+{% extends "onrush:layout" %}
+{% block head %}{{ feedback.assets }}{% endblock %}
+{% block content %}
+  <a id="alice" hx-get="/alice" hx-target="body" hx-select="main, footer">Alice</a>
+  <a id="bob" hx-get="/bob" hx-target="body" hx-select="main, footer">Bob</a>
+  <a id="logout" hx-get="/" hx-target="body" hx-select="main, footer">Sign out</a>
+{% endblock %}
+{% block footer %}<footer>{{ feedback.identity }}</footer>{% endblock %}

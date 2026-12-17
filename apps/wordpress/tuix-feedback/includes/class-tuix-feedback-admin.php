@@ -219,7 +219,7 @@ final class Tuix_Feedback_Admin {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Tuix feedback', 'tuix-feedback' ); ?></h1>
-			<p><?php esc_html_e( 'Your team sees the tuix. button on your site: signed-in people who work in wp-admin, in the roles you choose. They click it, point at any element and leave a comment with a screenshot; you triage it in Tuix. Visitors, subscribers and customers never see it.', 'tuix-feedback' ); ?></p>
+			<p><?php esc_html_e( 'Your team sees the Tuix button on your site: signed-in people who work in wp-admin, in the roles you choose. They click it, point at any element and leave a comment with a screenshot; you triage it in Tuix. Visitors, subscribers and customers never see it.', 'tuix-feedback' ); ?></p>
 			<?php if ( is_array( $check ) ) : ?>
 				<div id="tuix-check-result" class="notice <?php echo $check['ok'] ? 'notice-success' : 'notice-error'; ?> inline"><p><?php echo esc_html( $check['message'] ); ?></p></div>
 			<?php endif; ?>
